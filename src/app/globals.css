@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white text-gray-800 antialiased;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:bg-gray-100 disabled:text-gray-400;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-gray-700;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark hover:shadow-md active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-brand bg-white px-5 py-2.5 text-sm font-semibold text-brand transition hover:bg-brand-light active:scale-[0.97];
+  }
+}
+
+/* AI button wave (bottom nav) */
+@keyframes fbb-wave {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+.ai-wave { animation: fbb-wave 2.1s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ai-wave { animation: none; opacity: 0; } }
+
+/* ───── Motion: শুধু transform / opacity, যাতে কম দামি ফোনেও মসৃণ থাকে ───── */
+@keyframes fbb-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fbb-fade { from { opacity: 0; } }
+@keyframes fbb-pop { from { scale: 0; } }
+@keyframes fbb-beat { 0%, 40%, 100% { transform: scale(1); } 10% { transform: scale(1.12); } 25% { transform: scale(1.06); } }
+@keyframes fbb-float { 50% { transform: translate3d(0, -22px, 0) rotate(6deg); } }
+@keyframes fbb-ecg { from { stroke-dashoffset: 100; } to { stroke-dashoffset: -100; } }
+@keyframes fbb-flow { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+@keyframes fbb-grow { from { transform: scaleX(0); } }
+
+.page-in { animation: fbb-fade 0.35s ease-out backwards; }
+.rise { animation: fbb-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.reveal-wait { opacity: 0; }
+.reveal-wait .grow-x { animation: none; }
+.reveal-in { animation: fbb-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.beat { animation: fbb-beat 1.6s ease-in-out infinite; }
+.float { animation: fbb-float 7s ease-in-out infinite; }
+.ecg { stroke-dasharray: 100; animation: fbb-ecg 4.5s linear infinite; }
+.flow-line { stroke-dasharray: 60; animation: fbb-flow 0.7s ease-out backwards; }
+.grow-x { transform-origin: left; animation: fbb-grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.map-bubble { animation: fbb-pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; transition: scale 0.15s; }
+.map-bubble:hover { scale: 1.18; }
+.lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+@media (hover: hover) { .lift:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -12px rgba(200, 16, 46, 0.35); } }
+.stagger > * { animation: fbb-rise 0.45s ease-out backwards; }
+.stagger > :nth-child(2) { animation-delay: 50ms; }
+.stagger > :nth-child(3) { animation-delay: 100ms; }
+.stagger > :nth-child(4) { animation-delay: 150ms; }
+.stagger > :nth-child(5) { animation-delay: 200ms; }
+.stagger > :nth-child(6) { animation-delay: 250ms; }
+.stagger > :nth-child(n + 7) { animation-delay: 300ms; }
+
+/* SOS বোতামের ঢেউ, রাডার, রক্তের ব্যাগ, ডোনার কার্ড */
+@keyframes fbb-spin { to { transform: rotate(360deg); } }
+@keyframes fbb-wave-x { to { transform: translateX(-100px); } }
+@keyframes fbb-shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@keyframes fbb-need { 50% { box-shadow: 0 0 22px rgba(200, 16, 46, 0.55); } }
+.sos-ring::before, .sos-ring::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; border: 2px solid #ff4d6a; animation: fbb-wave 2s ease-out infinite; pointer-events: none; }
+.sos-ring::after { animation-delay: 1s; }
+.radar-sweep { background: conic-gradient(from 0deg, transparent 0 270deg, rgba(52, 211, 153, 0.05) 280deg, rgba(52, 211, 153, 0.55) 360deg); animation: fbb-spin 2.4s linear infinite; }
+.radar-blip { animation: fbb-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+.bag-level { transition: transform 1.6s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.bag-wave { animation: fbb-wave-x 3s linear infinite; }
+.bag-wave-back { animation: fbb-wave-x 4.6s linear infinite reverse; }
+.need-glow { animation: fbb-need 1.8s ease-in-out infinite; }
+.card-shine { background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%); animation: fbb-shine 4s ease-in-out infinite; }
+
+/* যাদের ফোনে "animation কমাও" চালু, তাদের জন্য সব বন্ধ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  .reveal-wait { opacity: 1; }
+}

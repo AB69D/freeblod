@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.sql
+!scripts/*.sql
+backups/
+._*
+.DS_Store
+.vercel
